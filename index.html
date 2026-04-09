@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insertion Sort — Visual Learning</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-badge">Data Structures &amp; Algorithms</div>
+    <h1>Insertion Sort</h1>
+    <p>A beginner-friendly visual guide to understanding one of the most intuitive sorting algorithms — just like sorting playing cards in your hand!</p>
+    <div class="complexity-pills">
+      <div class="pill"><div class="pill-dot" style="background:var(--green)"></div>Best: O(n)</div>
+      <div class="pill"><div class="pill-dot" style="background:var(--accent3)"></div>Average: O(n²)</div>
+      <div class="pill"><div class="pill-dot" style="background:var(--red)"></div>Worst: O(n²)</div>
+      <div class="pill"><div class="pill-dot" style="background:var(--accent2)"></div>Space: O(1)</div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN CONTAINER ===== -->
+  <div class="container">
+
+    <!-- ===== VISUALIZER CARD ===== -->
+    <div class="visualizer-card reveal">
+
+      <div class="viz-header">
+        <div class="viz-title"><span></span> Live Visualizer</div>
+        <div class="speed-control">
+          <span class="speed-label">⚡ Speed</span>
+          <input type="range" id="speedSlider" min="1" max="10" value="5">
+          <span class="speed-label" id="speedLabel">5x</span>
+        </div>
+      </div>
+
+      <!-- Array Size Slider -->
+      <div class="array-size-control">
+        <span class="speed-label">Array Size:</span>
+        <input type="range" id="sizeSlider" min="5" max="20" value="12">
+        <span class="speed-label" id="sizeLabel">12</span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="sort-progress">
+        <div class="sort-progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- Bar Chart Container -->
+      <div id="bar-container"></div>
+
+      <!-- Color Legend -->
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background:var(--bar-default)"></div>Unsorted</div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--bar-pivot)"></div>Key Element</div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--bar-active)"></div>Comparing</div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--bar-compare)"></div>Shifting</div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--bar-sorted)"></div>Sorted</div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="controls">
+        <button class="btn btn-primary"   id="startBtn" onclick="startSort()">▶ Start</button>
+        <button class="btn btn-warning"   id="pauseBtn" onclick="togglePause()" disabled>⏸ Pause</button>
+        <button class="btn btn-secondary" id="resetBtn" onclick="resetArray()">↺ Reset</button>
+        <button class="btn btn-success"   id="newBtn"   onclick="generateArray()">⊕ New Array</button>
+      </div>
+
+      <!-- Step Description Box -->
+      <div class="step-display" id="stepDisplay">
+        <span class="step-count" id="stepCount">Press "Start" to begin the animation</span>
+        <span id="stepText">The array will be sorted using Insertion Sort</span>
+      </div>
+
+    </div><!-- /visualizer-card -->
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(124,58,237,0.15)">🧩</div>
+        <h2>How Insertion Sort Works</h2>
+      </div>
+      <p>Think about how you sort playing cards in your hand. You pick one card at a time and insert it in its correct position among the already-sorted cards. <strong>Insertion Sort</strong> works exactly the same way!</p>
+      <div class="highlight-box">
+        <strong>Key Idea:</strong> Divide the array into a "sorted" part (left) and "unsorted" part (right). Pick one element from the unsorted part and place it in the correct position in the sorted part.
+      </div>
+      <ol class="steps-list">
+        <li>
+          <div class="step-num">1</div>
+          <div><strong>Start from the 2nd element</strong> — The first element is trivially sorted by itself.</div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div><strong>Pick the "key" element</strong> — Save the current element as the key (highlighted in pink).</div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div><strong>Compare with sorted elements</strong> — Compare key with elements to its left. If a left element is greater, shift it one position right (yellow).</div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div><strong>Insert at correct position</strong> — When you find the right spot (or reach the start), place the key there.</div>
+        </li>
+        <li>
+          <div class="step-num">5</div>
+          <div><strong>Repeat</strong> — Move to the next unsorted element and repeat until the whole array is sorted (all green ✓).</div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ===== COMPLEXITY ===== -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(6,182,212,0.15)">📊</div>
+        <h2>Time &amp; Space Complexity</h2>
+      </div>
+      <div class="complexity-grid">
+        <div class="complexity-card green">
+          <div class="label">Best Case</div>
+          <div class="value">O(n)</div>
+          <div class="sub">Already sorted</div>
+        </div>
+        <div class="complexity-card yellow">
+          <div class="label">Average Case</div>
+          <div class="value">O(n²)</div>
+          <div class="sub">Random input</div>
+        </div>
+        <div class="complexity-card red">
+          <div class="label">Worst Case</div>
+          <div class="value">O(n²)</div>
+          <div class="sub">Reverse sorted</div>
+        </div>
+        <div class="complexity-card blue">
+          <div class="label">Space</div>
+          <div class="value">O(1)</div>
+          <div class="sub">In-place sorting</div>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:20px">
+        <strong>Why O(n²)?</strong> For each of the n elements, we may compare with all previously sorted elements (up to n in worst case), giving n × n = n² operations. In the best case (already sorted), each element needs only 1 comparison, giving O(n).
+      </div>
+    </div>
+
+    <!-- ===== PROS & CONS ===== -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(16,185,129,0.15)">⚖️</div>
+        <h2>Advantages &amp; Disadvantages</h2>
+      </div>
+      <div class="pros-cons">
+        <div class="pro-con-card pros">
+          <h4>✅ Advantages</h4>
+          <ul>
+            <li>Simple and easy to understand and implement</li>
+            <li>Efficient for small datasets (≤ 20 elements)</li>
+            <li>Works well when array is almost sorted</li>
+            <li>Stable sort — equal elements keep their original order</li>
+            <li>In-place — uses only O(1) extra memory</li>
+            <li>Online algorithm — can sort as data arrives</li>
+          </ul>
+        </div>
+        <div class="pro-con-card cons">
+          <h4>❌ Disadvantages</h4>
+          <ul>
+            <li>Slow for large datasets — O(n²) time</li>
+            <li>Not suitable for datasets with more than 1000 elements</li>
+            <li>Many shifts/writes compared to selection sort</li>
+            <li>Performance drops significantly for reverse-sorted arrays</li>
+            <li>Less efficient than merge sort, quick sort for big n</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CODE EXAMPLES ===== -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(245,158,11,0.15)">💻</div>
+        <h2>Code Examples</h2>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="code-tabs">
+        <button class="code-tab active" onclick="showTab('c', event)">C</button>
+        <button class="code-tab" onclick="showTab('cpp', event)">C++</button>
+        <button class="code-tab" onclick="showTab('python', event)">Python</button>
+      </div>
+
+      <!-- C Code -->
+      <div class="code-panel active" id="tab-c">
+        <pre id="pre-c"><button class="copy-btn" onclick="copyCode('pre-c')">Copy</button><span class="cm">// Insertion Sort in C</span>
+<span class="cm">// Time: O(n²) | Space: O(1)</span>
+
+<span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+
+<span class="cm">// Function to perform insertion sort</span>
+<span class="type">void</span> <span class="fn">insertionSort</span>(<span class="type">int</span> arr[], <span class="type">int</span> n) {
+    <span class="type">int</span> i, key, j;
+
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt; n; i++) {
+        key = arr[i];  <span class="cm">// Pick the current element</span>
+        j = i - <span class="num">1</span>;
+
+        <span class="cm">// Shift elements greater than key to the right</span>
+        <span class="kw">while</span> (j &gt;= <span class="num">0</span> &amp;&amp; arr[j] &gt; key) {
+            arr[j + <span class="num">1</span>] = arr[j];
+            j--;
+        }
+        arr[j + <span class="num">1</span>] = key;  <span class="cm">// Place key at correct position</span>
+    }
+}
+
+<span class="type">void</span> <span class="fn">printArray</span>(<span class="type">int</span> arr[], <span class="type">int</span> n) {
+    <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; n; i++)
+        <span class="fn">printf</span>(<span class="str">"%d "</span>, arr[i]);
+    <span class="fn">printf</span>(<span class="str">"\n"</span>);
+}
+
+<span class="type">int</span> <span class="fn">main</span>() {
+    <span class="type">int</span> arr[] = {<span class="num">64</span>, <span class="num">34</span>, <span class="num">25</span>, <span class="num">12</span>, <span class="num">22</span>, <span class="num">11</span>, <span class="num">90</span>};
+    <span class="type">int</span> n = <span class="kw">sizeof</span>(arr) / <span class="kw">sizeof</span>(arr[<span class="num">0</span>]);
+
+    <span class="fn">printf</span>(<span class="str">"Before: "</span>); <span class="fn">printArray</span>(arr, n);
+    <span class="fn">insertionSort</span>(arr, n);
+    <span class="fn">printf</span>(<span class="str">"After:  "</span>); <span class="fn">printArray</span>(arr, n);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+      </div>
+
+      <!-- C++ Code -->
+      <div class="code-panel" id="tab-cpp">
+        <pre id="pre-cpp"><button class="copy-btn" onclick="copyCode('pre-cpp')">Copy</button><span class="cm">// Insertion Sort in C++</span>
+<span class="cm">// Time: O(n²) | Space: O(1)</span>
+
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">template</span>&lt;<span class="kw">typename</span> T&gt;
+<span class="type">void</span> <span class="fn">insertionSort</span>(vector&lt;T&gt;&amp; arr) {
+    <span class="type">int</span> n = arr.size();
+
+    <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">1</span>; i &lt; n; i++) {
+        T key = arr[i];
+        <span class="type">int</span> j = i - <span class="num">1</span>;
+
+        <span class="kw">while</span> (j &gt;= <span class="num">0</span> &amp;&amp; arr[j] &gt; key) {
+            arr[j + <span class="num">1</span>] = arr[j];
+            j--;
+        }
+        arr[j + <span class="num">1</span>] = key;
+    }
+}
+
+<span class="type">int</span> <span class="fn">main</span>() {
+    vector&lt;<span class="type">int</span>&gt; arr = {<span class="num">64</span>, <span class="num">34</span>, <span class="num">25</span>, <span class="num">12</span>, <span class="num">22</span>, <span class="num">11</span>, <span class="num">90</span>};
+
+    cout &lt;&lt; <span class="str">"Before: "</span>;
+    <span class="kw">for</span> (<span class="type">int</span> x : arr) cout &lt;&lt; x &lt;&lt; <span class="str">" "</span>;
+
+    <span class="fn">insertionSort</span>(arr);
+
+    cout &lt;&lt; <span class="str">"\nAfter:  "</span>;
+    <span class="kw">for</span> (<span class="type">int</span> x : arr) cout &lt;&lt; x &lt;&lt; <span class="str">" "</span>;
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+      </div>
+
+      <!-- Python Code -->
+      <div class="code-panel" id="tab-python">
+        <pre id="pre-python"><button class="copy-btn" onclick="copyCode('pre-python')">Copy</button><span class="cm"># Insertion Sort in Python</span>
+<span class="cm"># Time: O(n²) | Space: O(1)</span>
+
+<span class="kw">def</span> <span class="fn">insertion_sort</span>(arr):
+    <span class="str">"""Sort a list using Insertion Sort."""</span>
+    n = <span class="fn">len</span>(arr)
+
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, n):
+        key = arr[i]
+        j = i - <span class="num">1</span>
+
+        <span class="kw">while</span> j &gt;= <span class="num">0</span> <span class="kw">and</span> arr[j] &gt; key:
+            arr[j + <span class="num">1</span>] = arr[j]
+            j -= <span class="num">1</span>
+
+        arr[j + <span class="num">1</span>] = key
+
+    <span class="kw">return</span> arr
+
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    data = [<span class="num">64</span>, <span class="num">34</span>, <span class="num">25</span>, <span class="num">12</span>, <span class="num">22</span>, <span class="num">11</span>, <span class="num">90</span>]
+    <span class="fn">print</span>(<span class="str">f"Before: {data}"</span>)
+    <span class="fn">insertion_sort</span>(data)
+    <span class="fn">print</span>(<span class="str">f"After:  {data}"</span>)</pre>
+      </div>
+
+    </div><!-- /code section -->
+
+  </div><!-- /container -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>Built for BTech 1st Year Students &nbsp;·&nbsp; Insertion Sort <span>Visual Guide</span></p>
+    <p style="margin-top:8px;font-size:12px">Visualizer uses vanilla JavaScript with async/await for smooth animations</p>
+  </footer>
+
+  <!-- External JavaScript — loaded at bottom so DOM is ready -->
+  <script src="script.js"></script>
+
+</body>
+</html>
